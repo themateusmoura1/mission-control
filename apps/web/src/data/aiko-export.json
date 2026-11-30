@@ -1,0 +1,201 @@
+{
+  "exported_at": "2026-03-17T09:00:00Z",
+  "version": "1.0",
+  "source": "Demo data (made up)",
+  "tasks": [
+    {
+      "id": "task-demo-001",
+      "task_number": 1,
+      "title": "Morning brief for Monday",
+      "description": "Collect calendar, open tasks and overnight messages into one short brief.",
+      "stage": "done",
+      "priority": "medium",
+      "assigned_agent": "aiko",
+      "repo": null,
+      "workspace": "/agents/aiko",
+      "auto_run": false,
+      "acceptance_criteria": "Brief under 200 words with links to sources.",
+      "constraints": "Draft only. Nothing leaves the workspace without approval.",
+      "created_by": "aiko",
+      "created_at": "2026-03-17T09:00:00Z",
+      "updated_at": "2026-03-17T09:00:00Z",
+      "status_summary": "Sent at 08:00.",
+      "last_run_id": null
+    },
+    {
+      "id": "task-demo-002",
+      "task_number": 2,
+      "title": "Weekly sales summary",
+      "description": "Pull last week's orders from the demo store export and compare with the week before.",
+      "stage": "running",
+      "priority": "high",
+      "assigned_agent": "analyst",
+      "repo": null,
+      "workspace": "/agents/analyst",
+      "auto_run": false,
+      "acceptance_criteria": "Table by country plus three sentences on what changed.",
+      "constraints": "Draft only. Nothing leaves the workspace without approval.",
+      "created_by": "aiko",
+      "created_at": "2026-03-17T09:00:00Z",
+      "updated_at": "2026-03-17T09:00:00Z",
+      "status_summary": "Reading the export.",
+      "last_run_id": null
+    },
+    {
+      "id": "task-demo-003",
+      "task_number": 3,
+      "title": "Research three competitors",
+      "description": "Find pricing pages and recent launches for three made-up competitors.",
+      "stage": "ready",
+      "priority": "medium",
+      "assigned_agent": "researcher",
+      "repo": null,
+      "workspace": "/agents/researcher",
+      "auto_run": true,
+      "acceptance_criteria": "One paragraph per company with source links.",
+      "constraints": "Draft only. Nothing leaves the workspace without approval.",
+      "created_by": "aiko",
+      "created_at": "2026-03-17T09:00:00Z",
+      "updated_at": "2026-03-17T09:00:00Z",
+      "status_summary": null,
+      "last_run_id": null
+    },
+    {
+      "id": "task-demo-004",
+      "task_number": 4,
+      "title": "Fix broken link checker",
+      "description": "The link checker script times out on large sitemaps.",
+      "stage": "review",
+      "priority": "high",
+      "assigned_agent": "builder",
+      "repo": null,
+      "workspace": "/agents/builder",
+      "auto_run": false,
+      "acceptance_criteria": "Runs on a 5,000 URL sitemap in under a minute. Tests pass.",
+      "constraints": "Draft only. Nothing leaves the workspace without approval.",
+      "created_by": "aiko",
+      "created_at": "2026-03-17T09:00:00Z",
+      "updated_at": "2026-03-17T09:00:00Z",
+      "status_summary": "Builder done. Waiting for review.",
+      "last_run_id": null
+    },
+    {
+      "id": "task-demo-005",
+      "task_number": 5,
+      "title": "Rotate the test API key",
+      "description": "The staging key expires this week.",
+      "stage": "blocked",
+      "priority": "critical",
+      "assigned_agent": "ops",
+      "repo": null,
+      "workspace": "/agents/ops",
+      "auto_run": false,
+      "acceptance_criteria": "New key stored in the secret store. Old key revoked.",
+      "constraints": "Draft only. Nothing leaves the workspace without approval.",
+      "created_by": "aiko",
+      "created_at": "2026-03-17T09:00:00Z",
+      "updated_at": "2026-03-17T09:00:00Z",
+      "status_summary": "Needs a person to approve the rotation.",
+      "last_run_id": null
+    },
+    {
+      "id": "task-demo-006",
+      "task_number": 6,
+      "title": "Plan the dashboard v2",
+      "description": "List what the next version needs: live runs, costs, approvals.",
+      "stage": "inbox",
+      "priority": "low",
+      "assigned_agent": null,
+      "repo": null,
+      "workspace": null,
+      "auto_run": false,
+      "acceptance_criteria": "A short spec with acceptance criteria.",
+      "constraints": null,
+      "created_by": "dashboard",
+      "created_at": "2026-03-17T09:00:00Z",
+      "updated_at": "2026-03-17T09:00:00Z",
+      "status_summary": null,
+      "last_run_id": null
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent-aiko",
+      "name": "Aiko",
+      "type": "openclaw",
+      "status": "busy",
+      "current_task_id": null,
+      "model": "example/orchestrator-model",
+      "provider": "example",
+      "allowed_tools": [
+        "calendar",
+        "tasks",
+        "messages"
+      ],
+      "last_heartbeat": "2026-03-17T09:00:00Z",
+      "updated_at": "2026-03-17T09:00:00Z"
+    },
+    {
+      "id": "agent-analyst",
+      "name": "Analyst",
+      "type": "openclaw",
+      "status": "busy",
+      "current_task_id": "task-demo-002",
+      "model": "example/analysis-model",
+      "provider": "example",
+      "allowed_tools": [
+        "spreadsheets",
+        "reports"
+      ],
+      "last_heartbeat": "2026-03-17T09:00:00Z",
+      "updated_at": "2026-03-17T09:00:00Z"
+    },
+    {
+      "id": "agent-researcher",
+      "name": "Researcher",
+      "type": "mock",
+      "status": "idle",
+      "current_task_id": null,
+      "model": null,
+      "provider": null,
+      "allowed_tools": [
+        "web-search"
+      ],
+      "last_heartbeat": "2026-03-17T09:00:00Z",
+      "updated_at": "2026-03-17T09:00:00Z"
+    },
+    {
+      "id": "agent-builder",
+      "name": "Builder",
+      "type": "openclaw",
+      "status": "idle",
+      "current_task_id": null,
+      "model": "example/coding-model",
+      "provider": "example",
+      "allowed_tools": [
+        "git",
+        "tests"
+      ],
+      "last_heartbeat": "2026-03-17T09:00:00Z",
+      "updated_at": "2026-03-17T09:00:00Z"
+    },
+    {
+      "id": "agent-ops",
+      "name": "Ops",
+      "type": "mock",
+      "status": "offline",
+      "current_task_id": null,
+      "model": null,
+      "provider": null,
+      "allowed_tools": [
+        "deploy"
+      ],
+      "last_heartbeat": null,
+      "updated_at": "2026-03-17T09:00:00Z"
+    }
+  ],
+  "meta": {
+    "dashboard_status": "demo",
+    "truth_source": "apps/web/src/data/aiko-export.json"
+  }
+}
